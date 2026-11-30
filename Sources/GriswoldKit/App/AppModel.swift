@@ -83,7 +83,7 @@ public final class AppModel: ObservableObject {
             try LoginItem.set(enabled)
             loginError = nil
         } catch {
-            loginError = "Couldn't change the login item. Move Griswold to Applications and try again."
+            loginError = "无法更改开机启动项。请把 Griswold 移到“应用程序”文件夹再试一次。"
         }
         launchAtLogin = LoginItem.isEnabled
     }
@@ -102,12 +102,12 @@ public final class AppModel: ObservableObject {
             guard Date().timeIntervalSince1970 - last > 86_400 else { return }
         }
         defaults.set(Date().timeIntervalSince1970, forKey: AppModel.lastCheckKey)
-        if userInitiated { updateStatus = "Checking…" }
+        if userInitiated { updateStatus = "检查中…" }
         UpdateChecker.check { [weak self] info in
             guard let self else { return }
             self.update = info
             if userInitiated {
-                self.updateStatus = info == nil ? "You're up to date." : "Version \(info!.version) is available."
+                self.updateStatus = info == nil ? "已经是最新版本。" : "有新版本 \(info!.version) 可下载。"
             }
         }
     }
@@ -121,14 +121,14 @@ public final class AppModel: ObservableObject {
     public static func countdown(from date: Date = Date(), calendar: Calendar = .current) -> String {
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
         guard let year = parts.year, let month = parts.month, let day = parts.day else { return "" }
-        if month == 12, day == 25 { return "Merry Christmas!" }
-        if month == 12, day == 24 { return "It's Christmas Eve" }
-        if month == 12, day > 25 { return "Happy holidays" }
+        if month == 12, day == 25 { return "圣诞快乐！" }
+        if month == 12, day == 24 { return "平安夜" }
+        if month == 12, day > 25 { return "节日快乐" }
         guard
             let today = calendar.date(from: DateComponents(year: year, month: month, day: day)),
             let christmas = calendar.date(from: DateComponents(year: year, month: 12, day: 25)),
             let days = calendar.dateComponents([.day], from: today, to: christmas).day
         else { return "" }
-        return days == 1 ? "1 day until Christmas" : "\(days) days until Christmas"
+        return days == 1 ? "距圣诞节还有 1 天" : "距圣诞节还有 \(days) 天"
     }
 }

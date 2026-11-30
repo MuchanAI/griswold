@@ -68,8 +68,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         guard manager.isAvailable else {
             let alert = NSAlert()
-            alert.messageText = "Griswold can't start"
-            alert.informativeText = "This Mac's graphics hardware doesn't support Metal, which Griswold needs to draw."
+            alert.messageText = "Griswold 无法启动"
+            alert.informativeText = "这台 Mac 的显卡不支持 Metal，Griswold 需要 Metal 才能绘制。"
             alert.runModal()
             NSApp.terminate(nil)
             return
@@ -157,20 +157,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func showContextMenu() {
         let menu = NSMenu()
         let toggle = NSMenuItem(
-            title: settings.config.enabled ? "Turn Griswold Off" : "Turn Griswold On",
+            title: settings.config.enabled ? "关闭 Griswold" : "开启 Griswold",
             action: #selector(toggleEnabled), keyEquivalent: ""
         )
         toggle.target = self
         menu.addItem(toggle)
-        let surprise = NSMenuItem(title: "Surprise Me", action: #selector(surpriseMe), keyEquivalent: "")
+        let surprise = NSMenuItem(title: "给我惊喜", action: #selector(surpriseMe), keyEquivalent: "")
         surprise.target = self
         menu.addItem(surprise)
         menu.addItem(.separator())
-        let open = NSMenuItem(title: "Settings…", action: #selector(openSettingsAction), keyEquivalent: ",")
+        let open = NSMenuItem(title: "设置…", action: #selector(openSettingsAction), keyEquivalent: ",")
         open.target = self
         menu.addItem(open)
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit Griswold", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "退出 Griswold", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
         statusItem.button?.performClick(nil)
         statusItem.menu = nil
@@ -194,25 +194,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let main = NSMenu()
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(NSMenuItem(title: "Settings…", action: #selector(openSettingsAction), keyEquivalent: ","))
+        appMenu.addItem(NSMenuItem(title: "设置…", action: #selector(openSettingsAction), keyEquivalent: ","))
         appMenu.items.last?.target = self
         appMenu.addItem(.separator())
-        appMenu.addItem(NSMenuItem(title: "Quit Griswold", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        appMenu.addItem(NSMenuItem(title: "退出 Griswold", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         appItem.submenu = appMenu
         main.addItem(appItem)
 
         let fileItem = NSMenuItem()
-        let fileMenu = NSMenu(title: "File")
-        fileMenu.addItem(NSMenuItem(title: "Close Window", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"))
+        let fileMenu = NSMenu(title: "文件")
+        fileMenu.addItem(NSMenuItem(title: "关闭窗口", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"))
         fileItem.submenu = fileMenu
         main.addItem(fileItem)
 
         let editItem = NSMenuItem()
-        let editMenu = NSMenu(title: "Edit")
-        editMenu.addItem(NSMenuItem(title: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x"))
-        editMenu.addItem(NSMenuItem(title: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c"))
-        editMenu.addItem(NSMenuItem(title: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v"))
-        editMenu.addItem(NSMenuItem(title: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a"))
+        let editMenu = NSMenu(title: "编辑")
+        editMenu.addItem(NSMenuItem(title: "剪切", action: #selector(NSText.cut(_:)), keyEquivalent: "x"))
+        editMenu.addItem(NSMenuItem(title: "拷贝", action: #selector(NSText.copy(_:)), keyEquivalent: "c"))
+        editMenu.addItem(NSMenuItem(title: "粘贴", action: #selector(NSText.paste(_:)), keyEquivalent: "v"))
+        editMenu.addItem(NSMenuItem(title: "全选", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a"))
         editItem.submenu = editMenu
         main.addItem(editItem)
         NSApp.mainMenu = main
