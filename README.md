@@ -1,3 +1,7 @@
+# Griswold（中文版）
+
+> 中文版 fork：原作 [chriskearney/griswold](https://github.com/chriskearney/griswold)（MIT 协议），界面文案已全部译成简体中文，功能与原版一致。构建见 `.github/workflows/build-zh.yml`，推到 main 即在 GitHub Actions 上编译出中文版 DMG。
+
 # Griswold
 
 Snow, lights and the occasional sleigh, for your Mac. Free.
