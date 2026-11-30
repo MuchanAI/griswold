@@ -324,9 +324,9 @@ public enum BrandArt {
             c.setShadow(offset: CGSize(width: 0, height: -6), blur: 26, color: CGColor(gray: 0, alpha: 0.55))
             draw(c, "Griswold", at: CGPoint(x: 74, y: 430), font: roundedFont(size: 118, weight: .heavy),
                  colour: CGColor(gray: 1, alpha: 1), tracking: -2)
-            draw(c, "Snow, lights and the occasional", at: CGPoint(x: 80, y: 492),
+            draw(c, "雪、彩灯，和偶尔路过的", at: CGPoint(x: 80, y: 492),
                  font: roundedFont(size: 34, weight: .medium), colour: CGColor(gray: 1, alpha: 0.86))
-            draw(c, "sleigh, for your Mac.", at: CGPoint(x: 80, y: 536),
+            draw(c, "雪橇，献给你的 Mac。", at: CGPoint(x: 80, y: 536),
                  font: roundedFont(size: 34, weight: .medium), colour: CGColor(gray: 1, alpha: 0.86))
             c.restoreGState()
         }
