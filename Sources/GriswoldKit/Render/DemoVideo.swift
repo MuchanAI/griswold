@@ -24,12 +24,12 @@ public enum DemoVideo {
 
     // The script: what is on screen when.
     private static let captions: [(from: Double, to: Double, text: String)] = [
-        (4.2, 8.3, "Snow piles up on your windows."),
-        (8.7, 13.8, "Move a window and it falls off."),
-        (14.2, 19.4, "Sometimes a squirrel gets loose."),
-        (19.8, 24.8, "Or somebody greases the sled."),
-        (25.2, 30.8, "Frost creeps in. Wipe it off."),
-        (31.2, 40.6, "And every so often, the lights do this."),
+        (4.2, 8.3, "雪堆在你的窗口上。"),
+        (8.7, 13.8, "移动窗口，雪就掉下来。"),
+        (14.2, 19.4, "有时松鼠会跑出来。"),
+        (19.8, 24.8, "或者有人给雪橇抹了油。"),
+        (25.2, 30.8, "霜悄悄爬进来，擦掉它。"),
+        (31.2, 40.6, "偶尔，灯会这样闪一下。"),
     ]
 
     private static func smooth(_ t: Double, _ a: Double, _ b: Double) -> CGFloat {
@@ -525,7 +525,7 @@ public enum DemoVideo {
         c.setShadow(offset: CGSize(width: 0, height: -6), blur: 28, color: CGColor(gray: 0, alpha: 0.6))
         BrandArt.draw(c, "Griswold", at: CGPoint(x: size.width / 2, y: 420), font: BrandArt.roundedFont(size: 118, weight: .heavy),
                       colour: CGColor(gray: 1, alpha: 1), centred: true, tracking: -2)
-        BrandArt.draw(c, "Snow and Christmas lights for your Mac", at: CGPoint(x: size.width / 2, y: 478),
+        BrandArt.draw(c, "给你的 Mac 带来雪与圣诞彩灯", at: CGPoint(x: size.width / 2, y: 478),
                       font: BrandArt.roundedFont(size: 32, weight: .semibold), colour: CGColor(gray: 1, alpha: 0.9), centred: true)
         c.restoreGState()
     }
@@ -537,7 +537,7 @@ public enum DemoVideo {
         c.setShadow(offset: CGSize(width: 0, height: -6), blur: 28, color: CGColor(gray: 0, alpha: 0.6))
         BrandArt.draw(c, "Griswold", at: CGPoint(x: size.width / 2, y: 330), font: BrandArt.roundedFont(size: 104, weight: .heavy),
                       colour: CGColor(gray: 1, alpha: 1), centred: true, tracking: -2)
-        BrandArt.draw(c, "Free and open source, for macOS", at: CGPoint(x: size.width / 2, y: 392),
+        BrandArt.draw(c, "免费开源，献给 macOS", at: CGPoint(x: size.width / 2, y: 392),
                       font: BrandArt.roundedFont(size: 30, weight: .semibold), colour: CGColor(gray: 1, alpha: 0.9), centred: true)
         BrandArt.draw(c, "chonkbase.net/griswold", at: CGPoint(x: size.width / 2, y: 462),
                       font: BrandArt.roundedFont(size: 40, weight: .bold), colour: rgb(0xF2, 0xC1, 0x4B), centred: true)
