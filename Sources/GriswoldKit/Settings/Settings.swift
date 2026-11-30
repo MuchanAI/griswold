@@ -6,11 +6,11 @@ public enum BulbStyle: String, Codable, CaseIterable, Identifiable {
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .c9: return "C9 Classic"
-        case .mini: return "Mini"
-        case .globe: return "Globe"
-        case .icicle: return "Icicle"
-        case .star: return "Star"
+        case .c9: return "C9 经典款"
+        case .mini: return "迷你"
+        case .globe: return "圆球"
+        case .icicle: return "冰柱"
+        case .star: return "星星"
         }
     }
 }
@@ -20,17 +20,17 @@ public enum LightPalette: String, Codable, CaseIterable, Identifiable {
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .classic: return "Classic Multicolor"
-        case .warmWhite: return "Warm White"
-        case .coolWhite: return "Cool White"
-        case .redGreen: return "Red & Green"
-        case .candyCane: return "Candy Cane"
-        case .icy: return "Icy Blue"
-        case .gold: return "Gold"
-        case .retro: return "Retro Ceramic"
-        case .pastel: return "Pastel"
-        case .rainbow: return "Rainbow"
-        case .custom: return "Custom Color"
+        case .classic: return "经典彩色"
+        case .warmWhite: return "暖白"
+        case .coolWhite: return "冷白"
+        case .redGreen: return "红绿"
+        case .candyCane: return "糖果棒"
+        case .icy: return "冰蓝"
+        case .gold: return "金色"
+        case .retro: return "复古陶瓷"
+        case .pastel: return "粉彩"
+        case .rainbow: return "彩虹"
+        case .custom: return "自定义颜色"
         }
     }
 }
@@ -40,16 +40,16 @@ public enum LightPattern: String, Codable, CaseIterable, Identifiable {
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .steady: return "Steady"
-        case .twinkle: return "Twinkle"
-        case .chase: return "Chase"
-        case .wave: return "Wave"
-        case .breathe: return "Breathe"
-        case .alternate: return "Alternate"
-        case .sparkle: return "Sparkle"
-        case .meteor: return "Meteor"
-        case .channelFade: return "Channel Fade"
-        case .showtime: return "Showtime (all of them)"
+        case .steady: return "常亮"
+        case .twinkle: return "闪烁"
+        case .chase: return "追逐"
+        case .wave: return "波浪"
+        case .breathe: return "呼吸"
+        case .alternate: return "交替"
+        case .sparkle: return "璀璨"
+        case .meteor: return "流星"
+        case .channelFade: return "通道渐变"
+        case .showtime: return "大联欢（全部）"
         }
     }
 }
@@ -59,10 +59,10 @@ public enum Accumulation: String, Codable, CaseIterable, Identifiable {
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .off: return "Off"
-        case .dusting: return "Dusting"
-        case .drifts: return "Drifts"
-        case .deep: return "Deep"
+        case .off: return "关闭"
+        case .dusting: return "薄薄一层"
+        case .drifts: return "积雪"
+        case .deep: return "深雪"
         }
     }
     /// Tallest a pile on a window may grow, in points.
@@ -82,9 +82,9 @@ public enum SnowLayering: String, Codable, CaseIterable, Identifiable {
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .front: return "In front"
-        case .mixed: return "Both"
-        case .behind: return "Behind"
+        case .front: return "在前面"
+        case .mixed: return "前后都有"
+        case .behind: return "在后面"
         }
     }
 }
@@ -94,10 +94,10 @@ public enum SurpriseFrequency: String, Codable, CaseIterable, Identifiable {
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .off: return "Never"
-        case .rare: return "Rarely"
-        case .sometimes: return "Sometimes"
-        case .often: return "Often"
+        case .off: return "从不"
+        case .rare: return "很少"
+        case .sometimes: return "有时"
+        case .often: return "经常"
         }
     }
     /// Seconds between surprises, as a range to pick from.
@@ -116,9 +116,9 @@ public enum FrameRateMode: String, Codable, CaseIterable, Identifiable {
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .auto: return "Automatic"
-        case .smooth: return "Smooth (60 fps)"
-        case .efficient: return "Efficient (30 fps)"
+        case .auto: return "自动"
+        case .smooth: return "流畅（60 帧）"
+        case .efficient: return "省电（30 帧）"
         }
     }
 }
@@ -128,18 +128,18 @@ public enum SurpriseKind: String, Codable, CaseIterable, Identifiable {
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .santa: return "Santa's Sleigh"
-        case .squirrel: return "The Squirrel"
-        case .sled: return "The Greased Sled"
-        case .frost: return "Frost on the Glass"
-        case .shootingStar: return "Shooting Star"
-        case .gust: return "Gust of Wind"
-        case .presents: return "Falling Presents"
-        case .aurora: return "Northern Lights"
-        case .griswold: return "The Griswold Moment"
-        case .snowman: return "Snowman"
-        case .snowball: return "Snowball"
-        case .fireworks: return "Fireworks"
+        case .santa: return "圣诞老人的雪橇"
+        case .squirrel: return "松鼠"
+        case .sled: return "抹了油的雪橇"
+        case .frost: return "玻璃上的霜"
+        case .shootingStar: return "流星"
+        case .gust: return "一阵风"
+        case .presents: return "掉落的礼物"
+        case .aurora: return "北极光"
+        case .griswold: return "Griswold 时刻"
+        case .snowman: return "雪人"
+        case .snowball: return "雪球"
+        case .fireworks: return "烟花"
         }
     }
     public var symbol: String {
@@ -224,36 +224,36 @@ public struct Preset: Identifiable {
     public let apply: (inout Config) -> Void
 
     public static let all: [Preset] = [
-        Preset(id: "griswold", title: "Classic Griswold", blurb: "Big multicolor bulbs, steady snowfall") { c in
+        Preset(id: "griswold", title: "经典 Griswold", blurb: "大彩灯泡，雪稳稳地落") { c in
             c.snowEnabled = true; c.snowIntensity = 0.42; c.wind = 0.35; c.accumulation = .drifts
             c.lightsEnabled = true; c.bulbStyle = .c9; c.palette = .classic; c.pattern = .twinkle
             c.brightness = 0.9; c.glow = 0.75; c.bulbScale = 1.0; c.spacing = 1.0; c.lightSpeed = 0.5
         },
-        Preset(id: "silent", title: "Silent Night", blurb: "Warm white minis, a few quiet flurries") { c in
+        Preset(id: "silent", title: "平安夜", blurb: "暖白小灯泡，几片安静的雪花") { c in
             c.snowEnabled = true; c.snowIntensity = 0.18; c.wind = 0.15; c.accumulation = .dusting
             c.lightsEnabled = true; c.bulbStyle = .mini; c.palette = .warmWhite; c.pattern = .breathe
             c.brightness = 0.7; c.glow = 0.6; c.bulbScale = 1.0; c.spacing = 0.8; c.lightSpeed = 0.3
         },
-        Preset(id: "wonderland", title: "Winter Wonderland", blurb: "Icicle lights and deep, drifting snow") { c in
+        Preset(id: "wonderland", title: "冬日仙境", blurb: "冰柱彩灯，深深的积雪") { c in
             c.snowEnabled = true; c.snowIntensity = 0.7; c.wind = 0.4; c.accumulation = .deep
             c.lightsEnabled = true; c.bulbStyle = .icicle; c.palette = .icy; c.pattern = .sparkle
             c.brightness = 0.85; c.glow = 0.8; c.bulbScale = 1.0; c.spacing = 1.0; c.lightSpeed = 0.45
         },
-        Preset(id: "candy", title: "Candy Cane Lane", blurb: "Red and white globes on the run") { c in
+        Preset(id: "candy", title: "糖果棒小巷", blurb: "红白圆球灯一路跑") { c in
             c.snowEnabled = true; c.snowIntensity = 0.35; c.wind = 0.3; c.accumulation = .drifts
             c.lightsEnabled = true; c.bulbStyle = .globe; c.palette = .candyCane; c.pattern = .chase
             c.brightness = 0.9; c.glow = 0.7; c.bulbScale = 1.0; c.spacing = 1.0; c.lightSpeed = 0.55
         },
-        Preset(id: "retro", title: "Retro '89", blurb: "Ceramic colors fading channel by channel") { c in
+        Preset(id: "retro", title: "复古 ’89", blurb: "陶瓷色一个通道一个通道渐隐") { c in
             c.snowEnabled = true; c.snowIntensity = 0.3; c.wind = 0.25; c.accumulation = .drifts
             c.lightsEnabled = true; c.bulbStyle = .c9; c.palette = .retro; c.pattern = .channelFade
             c.brightness = 0.85; c.glow = 0.65; c.bulbScale = 1.15; c.spacing = 1.15; c.lightSpeed = 0.4
         },
-        Preset(id: "blizzard", title: "Blizzard", blurb: "Lights off. Everything else on.") { c in
+        Preset(id: "blizzard", title: "暴风雪", blurb: "灯全关，其他全开") { c in
             c.snowEnabled = true; c.snowIntensity = 1.0; c.wind = 0.95; c.accumulation = .deep
             c.lightsEnabled = false
         },
-        Preset(id: "lights", title: "Just the Lights", blurb: "Gold stars, no weather") { c in
+        Preset(id: "lights", title: "只有彩灯", blurb: "金色星星，没有风雪") { c in
             c.snowEnabled = false
             c.lightsEnabled = true; c.bulbStyle = .star; c.palette = .gold; c.pattern = .wave
             c.brightness = 0.85; c.glow = 0.7; c.bulbScale = 1.0; c.spacing = 1.0; c.lightSpeed = 0.45

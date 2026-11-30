@@ -73,7 +73,7 @@ struct PopoverView: View {
                 Button {
                     model.openDownloadPage()
                 } label: {
-                    Label("Version \(update.version) is available", systemImage: "arrow.down.circle.fill")
+                    Label("新版本 \(update.version) 可下载", systemImage: "arrow.down.circle.fill")
                         .frame(maxWidth: .infinity)
                 }
                 .controlSize(.large)
@@ -106,22 +106,22 @@ struct PopoverView: View {
     private var snowCard: some View {
         Card {
             Toggle(isOn: $settings.config.snowEnabled) {
-                Label("Snow", systemImage: "snowflake").font(.headline)
+                Label("下雪", systemImage: "snowflake").font(.headline)
             }
             .toggleStyle(.switch)
             if settings.config.snowEnabled {
                 HStack(spacing: 8) {
                     Image(systemName: "cloud.snow").foregroundStyle(.secondary)
                     Slider(value: $settings.config.snowIntensity, in: 0.03...1)
-                        .accessibilityLabel("Snowfall")
+                        .accessibilityLabel("降雪量")
                     Image(systemName: "wind.snow").foregroundStyle(.secondary)
                 }
-                Picker("Piles up", selection: $settings.config.accumulation) {
+                Picker("积雪", selection: $settings.config.accumulation) {
                     ForEach(Accumulation.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
-                .accessibilityLabel("Snow on windows")
+                .accessibilityLabel("窗口积雪")
             }
         }
     }
@@ -129,28 +129,28 @@ struct PopoverView: View {
     private var lightsCard: some View {
         Card {
             Toggle(isOn: $settings.config.lightsEnabled) {
-                Label("Lights", systemImage: "lightbulb.max").font(.headline)
+                Label("彩灯", systemImage: "lightbulb.max").font(.headline)
             }
             .toggleStyle(.switch)
             if settings.config.lightsEnabled {
                 Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 8) {
                     GridRow {
-                        Text("Bulbs").foregroundStyle(.secondary)
-                        Picker("Bulbs", selection: $settings.config.bulbStyle) {
+                        Text("灯泡").foregroundStyle(.secondary)
+                        Picker("灯泡", selection: $settings.config.bulbStyle) {
                             ForEach(BulbStyle.allCases) { Text($0.title).tag($0) }
                         }
                         .labelsHidden()
                     }
                     GridRow {
-                        Text("Colors").foregroundStyle(.secondary)
-                        Picker("Colors", selection: $settings.config.palette) {
+                        Text("颜色").foregroundStyle(.secondary)
+                        Picker("颜色", selection: $settings.config.palette) {
                             ForEach(LightPalette.allCases) { Text($0.title).tag($0) }
                         }
                         .labelsHidden()
                     }
                     GridRow {
-                        Text("Pattern").foregroundStyle(.secondary)
-                        Picker("Pattern", selection: $settings.config.pattern) {
+                        Text("闪烁方式").foregroundStyle(.secondary)
+                        Picker("闪烁方式", selection: $settings.config.pattern) {
                             ForEach(LightPattern.allCases) { Text($0.title).tag($0) }
                         }
                         .labelsHidden()
@@ -171,7 +171,7 @@ struct PopoverView: View {
                     }
                 }
             } label: {
-                Label("Presets", systemImage: "wand.and.stars")
+                Label("预设方案", systemImage: "wand.and.stars")
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
@@ -186,7 +186,7 @@ struct PopoverView: View {
                     Button(kind.title) { model.surprise(kind) }
                 }
             } label: {
-                Label("Surprise Me", systemImage: "gift.fill")
+                Label("给我惊喜", systemImage: "gift.fill")
             } primaryAction: {
                 model.surprise()
             }
@@ -198,13 +198,13 @@ struct PopoverView: View {
 
     private var footer: some View {
         HStack {
-            Button("Settings…") {
+            Button("设置…") {
                 model.closePopover()
                 model.openSettings()
             }
             .keyboardShortcut(",", modifiers: .command)
             Spacer()
-            Button("Quit Griswold") { NSApp.terminate(nil) }
+            Button("退出 Griswold") { NSApp.terminate(nil) }
                 .keyboardShortcut("q", modifiers: .command)
         }
         .buttonStyle(.borderless)

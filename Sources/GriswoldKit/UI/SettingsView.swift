@@ -14,19 +14,19 @@ struct SettingsView: View {
     var body: some View {
         TabView(selection: $tab) {
             SnowSettings(settings: settings)
-                .tabItem { Label("Snow", systemImage: "snowflake") }
+                .tabItem { Label("下雪", systemImage: "snowflake") }
                 .tag(0)
             LightSettings(settings: settings)
-                .tabItem { Label("Lights", systemImage: "lightbulb.max") }
+                .tabItem { Label("彩灯", systemImage: "lightbulb.max") }
                 .tag(1)
             SurpriseSettings(settings: settings)
-                .tabItem { Label("Surprises", systemImage: "gift") }
+                .tabItem { Label("惊喜", systemImage: "gift") }
                 .tag(2)
             GeneralSettings(settings: settings)
-                .tabItem { Label("General", systemImage: "gearshape") }
+                .tabItem { Label("通用", systemImage: "gearshape") }
                 .tag(3)
             AboutView()
-                .tabItem { Label("About", systemImage: "info.circle") }
+                .tabItem { Label("关于", systemImage: "info.circle") }
                 .tag(4)
         }
         .frame(width: 540, height: 560)
@@ -62,43 +62,43 @@ private struct SnowSettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Let it snow", isOn: $settings.config.snowEnabled)
+                Toggle("开始下雪", isOn: $settings.config.snowEnabled)
             }
-            Section("Snowfall") {
-                RangeRow(title: "Amount", value: $settings.config.snowIntensity, range: 0.03...1,
-                         low: "Flurries", high: "Blizzard")
-                RangeRow(title: "Flake size", value: $settings.config.flakeSize, range: 0.6...1.6,
-                         low: "Fine", high: "Fat")
-                RangeRow(title: "Wind", value: $settings.config.wind, range: 0...1,
-                         low: "Still", high: "Gusty")
+            Section("降雪量") {
+                RangeRow(title: "雪量", value: $settings.config.snowIntensity, range: 0.03...1,
+                         low: "毛毛雪", high: "暴风雪")
+                RangeRow(title: "雪花大小", value: $settings.config.flakeSize, range: 0.6...1.6,
+                         low: "细小", high: "肥大")
+                RangeRow(title: "风力", value: $settings.config.wind, range: 0...1,
+                         low: "无风", high: "阵风")
             }
             .disabled(!settings.config.snowEnabled)
             Section {
-                Picker("Snow on windows", selection: $settings.config.accumulation) {
+                Picker("窗口积雪", selection: $settings.config.accumulation) {
                     ForEach(Accumulation.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                Toggle("Snow on the ground", isOn: $settings.config.groundSnow)
+                Toggle("地面会积雪", isOn: $settings.config.groundSnow)
                     .disabled(settings.config.accumulation == .off)
             } header: {
-                Text("Settling")
+                Text("积雪")
             } footer: {
-                Text("Snow piles up along the top of your windows. Drag a window and its snow slides off; close it and the snow drops.")
+                Text("雪会堆在窗口顶部。拖动窗口，雪就滑落；关掉窗口，雪就掉下去。")
             }
             .disabled(!settings.config.snowEnabled)
             Section {
-                Picker("Snow falls", selection: $settings.config.snowLayering) {
+                Picker("降雪位置", selection: $settings.config.snowLayering) {
                     ForEach(SnowLayering.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 Text(SnowSettings.layeringNote(settings.config.snowLayering))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Toggle("Snow swirls around the pointer", isOn: $settings.config.cursorPlay)
+                Toggle("雪花绕着鼠标打转", isOn: $settings.config.cursorPlay)
             } header: {
-                Text("Windows")
+                Text("窗口")
             } footer: {
-                Text("Griswold only reads where windows are, never what is in them. It needs no permissions.")
+                Text("Griswold 只读取窗口的位置，从不读取窗口里的内容，无需任何权限。")
             }
             .disabled(!settings.config.snowEnabled)
         }
@@ -109,9 +109,9 @@ private struct SnowSettings: View {
 extension SnowSettings {
     static func layeringNote(_ layering: SnowLayering) -> String {
         switch layering {
-        case .front: return "All of the snow falls in front of your windows."
-        case .mixed: return "Near snow falls in front of your windows, distant snow behind them."
-        case .behind: return "Snow never crosses a window. It falls behind them and lands on top."
+        case .front: return "所有雪都落在窗口前面。"
+        case .mixed: return "近处的雪落在窗口前面，远处的雪落在后面。"
+        case .behind: return "雪不会穿过窗口，只落在窗口后面、堆在顶部。"
         }
     }
 }
@@ -140,44 +140,44 @@ private struct LightSettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Hang the lights", isOn: $settings.config.lightsEnabled)
+                Toggle("挂上彩灯", isOn: $settings.config.lightsEnabled)
                 BulbStrip(palette: settings.config.palette, customHex: settings.config.customColorHex,
                           lit: settings.config.lightsEnabled)
             }
-            Section("Bulbs") {
-                Picker("Style", selection: $settings.config.bulbStyle) {
+            Section("灯泡") {
+                Picker("样式", selection: $settings.config.bulbStyle) {
                     ForEach(BulbStyle.allCases) { Text($0.title).tag($0) }
                 }
-                Picker("Colors", selection: $settings.config.palette) {
+                Picker("颜色", selection: $settings.config.palette) {
                     ForEach(LightPalette.allCases) { Text($0.title).tag($0) }
                 }
                 if settings.config.palette == .custom {
-                    ColorPicker("Custom color", selection: customColor, supportsOpacity: false)
+                    ColorPicker("自定义颜色", selection: customColor, supportsOpacity: false)
                 }
-                RangeRow(title: "Size", value: $settings.config.bulbScale, range: 0.7...1.6, low: "Small", high: "Large")
-                RangeRow(title: "Spacing", value: $settings.config.spacing, range: 0.6...1.8, low: "Tight", high: "Loose")
+                RangeRow(title: "大小", value: $settings.config.bulbScale, range: 0.7...1.6, low: "小", high: "大")
+                RangeRow(title: "间距", value: $settings.config.spacing, range: 0.6...1.8, low: "紧密", high: "稀疏")
             }
             .disabled(!settings.config.lightsEnabled)
-            Section("Animation") {
-                Picker("Pattern", selection: $settings.config.pattern) {
+            Section("动画") {
+                Picker("闪烁方式", selection: $settings.config.pattern) {
                     ForEach(LightPattern.allCases) { Text($0.title).tag($0) }
                 }
-                RangeRow(title: "Speed", value: $settings.config.lightSpeed, range: 0...1, low: "Slow", high: "Fast")
-                RangeRow(title: "Brightness", value: $settings.config.brightness, range: 0.3...1, low: "Dim", high: "Bright")
-                RangeRow(title: "Glow", value: $settings.config.glow, range: 0...1, low: "None", high: "Lots")
+                RangeRow(title: "速度", value: $settings.config.lightSpeed, range: 0...1, low: "慢", high: "快")
+                RangeRow(title: "亮度", value: $settings.config.brightness, range: 0.3...1, low: "暗", high: "亮")
+                RangeRow(title: "光晕", value: $settings.config.glow, range: 0...1, low: "无", high: "很强")
             }
             .disabled(!settings.config.lightsEnabled)
-            Section("Where") {
-                LabeledContent("Edges") {
+            Section("位置") {
+                LabeledContent("边缘") {
                     HStack(spacing: 6) {
-                        Toggle("Top", isOn: $settings.config.edgeTop)
-                        Toggle("Left", isOn: $settings.config.edgeLeft)
-                        Toggle("Right", isOn: $settings.config.edgeRight)
-                        Toggle("Bottom", isOn: $settings.config.edgeBottom)
+                        Toggle("上", isOn: $settings.config.edgeTop)
+                        Toggle("左", isOn: $settings.config.edgeLeft)
+                        Toggle("右", isOn: $settings.config.edgeRight)
+                        Toggle("下", isOn: $settings.config.edgeBottom)
                     }
                     .toggleStyle(.button)
                 }
-                Toggle("Hang below the menu bar", isOn: $settings.config.belowMenuBar)
+                Toggle("挂在菜单栏下方", isOn: $settings.config.belowMenuBar)
                     .disabled(!settings.config.edgeTop)
             }
             .disabled(!settings.config.lightsEnabled)
@@ -200,14 +200,14 @@ private struct SurpriseSettings: View {
     var body: some View {
         Form {
             Section {
-                Picker("Surprises happen", selection: $settings.config.surpriseFrequency) {
+                Picker("惊喜频率", selection: $settings.config.surpriseFrequency) {
                     ForEach(SurpriseFrequency.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
             } footer: {
-                Text("Every so often something happens on its own. They come more often on Christmas Eve and Christmas Day.")
+                Text("时不时就会发生点什么。平安夜和圣诞节那两天会更频繁。")
             }
-            Section("What can happen") {
+            Section("可能发生的惊喜") {
                 ForEach(SurpriseKind.allCases) { kind in
                     HStack {
                         Toggle(isOn: enabled(kind)) {
@@ -219,16 +219,16 @@ private struct SurpriseSettings: View {
                             }
                         }
                         Spacer()
-                        Button("Play") { model.surprise(kind) }
+                        Button("播放") { model.surprise(kind) }
                             .controlSize(.small)
                             .accessibilityLabel("Play \(kind.title)")
                     }
                 }
             }
-            Section("Sound") {
-                Toggle("Play sounds", isOn: $settings.config.soundEnabled)
+            Section("声音") {
+                Toggle("播放音效", isOn: $settings.config.soundEnabled)
                 if settings.config.soundEnabled {
-                    RangeRow(title: "Volume", value: $settings.config.volume, range: 0.05...1, low: "Quiet", high: "Loud")
+                    RangeRow(title: "音量", value: $settings.config.volume, range: 0.05...1, low: "轻", high: "响")
                 }
             }
         }
@@ -237,13 +237,13 @@ private struct SurpriseSettings: View {
 
     static func note(for kind: SurpriseKind) -> String? {
         switch kind {
-        case .griswold: return "The lights die, then come back with everything they have."
-        case .squirrel: return "Runs across the tops of your windows."
-        case .sled: return "Three passes, each faster than is wise."
-        case .frost: return "Creeps in from the edges. Wipe it off with the pointer."
-        case .gust: return "Needs snow."
-        case .fireworks: return "On its own only on New Year's Eve and New Year's Day."
-        case .santa: return "Flies across every display."
+        case .griswold: return "灯先灭掉，再全力亮回来。"
+        case .squirrel: return "沿着窗口顶部跑过去。"
+        case .sled: return "三趟，一趟比一趟快得离谱。"
+        case .frost: return "从屏幕边缘悄悄蔓延，用鼠标擦掉它。"
+        case .gust: return "需要下雪才有效。"
+        case .fireworks: return "只在跨年夜和元旦自动出现。"
+        case .santa: return "飞过所有显示器。"
         default: return nil
         }
     }
@@ -256,7 +256,7 @@ private struct GeneralSettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Open Griswold at login", isOn: Binding(
+                Toggle("开机自动启动 Griswold", isOn: Binding(
                     get: { model.launchAtLogin },
                     set: { model.setLaunchAtLogin($0) }
                 ))
@@ -265,17 +265,17 @@ private struct GeneralSettings: View {
                 }
             }
             Section {
-                Picker("Frame rate", selection: $settings.config.frameRate) {
+                Picker("帧率", selection: $settings.config.frameRate) {
                     ForEach(FrameRateMode.allCases) { Text($0.title).tag($0) }
                 }
-                Toggle("Show over full-screen apps", isOn: $settings.config.showOverFullscreen)
-                Toggle("Main display only", isOn: $settings.config.mainDisplayOnly)
+                Toggle("在全屏应用上层显示", isOn: $settings.config.showOverFullscreen)
+                Toggle("仅主显示器", isOn: $settings.config.mainDisplayOnly)
             } header: {
-                Text("Performance")
+                Text("性能")
             } footer: {
-                Text("Automatic runs at 60 fps on power and 30 on battery or in Low Power Mode. Griswold stops drawing when the display sleeps, the screen locks, or nothing is moving.")
+                Text("自动模式：插电时 60 帧，用电池或低电量模式时 30 帧。显示器休眠、锁屏或无变化时，Griswold 会停止绘制。")
             }
-            Section("Presets") {
+            Section("预设方案") {
                 ForEach(Preset.all) { preset in
                     HStack {
                         VStack(alignment: .leading, spacing: 1) {
@@ -283,27 +283,27 @@ private struct GeneralSettings: View {
                             Text(preset.blurb).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
-                        Button("Use") { settings.apply(preset) }
+                        Button("使用") { settings.apply(preset) }
                             .controlSize(.small)
                             .accessibilityLabel("Use \(preset.title)")
                     }
                 }
             }
-            Section("Updates") {
-                Toggle("Check for updates automatically", isOn: $settings.config.checkForUpdates)
+            Section("更新") {
+                Toggle("自动检查更新", isOn: $settings.config.checkForUpdates)
                 HStack {
-                    Button("Check Now") { model.checkForUpdates(userInitiated: true) }
+                    Button("立即检查") { model.checkForUpdates(userInitiated: true) }
                     if let status = model.updateStatus {
                         Text(status).foregroundStyle(.secondary)
                     }
                     Spacer()
                     if model.update != nil {
-                        Button("Download") { model.openDownloadPage() }
+                        Button("下载") { model.openDownloadPage() }
                     }
                 }
             }
             Section {
-                Button("Reset All Settings") { settings.resetToDefaults() }
+                Button("恢复全部默认设置") { settings.resetToDefaults() }
             }
         }
         .formStyle(.grouped)
@@ -320,14 +320,14 @@ private struct AboutView: View {
                 .accessibilityHidden(true)
             Text("Griswold")
                 .font(.system(size: 30, weight: .bold, design: .rounded))
-            Text("Version \(UpdateChecker.currentVersion)")
+            Text("版本 \(UpdateChecker.currentVersion)")
                 .foregroundStyle(.secondary)
-            Text("Snow, lights and the occasional sleigh, for your Mac.\nFree. No accounts, no tracking, no permissions.")
+            Text("给你的 Mac 带来雪、彩灯和偶尔路过的雪橇。\n免费，无账号、无追踪、无需权限。")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
             Link("chonkbase.net/griswold", destination: UpdateChecker.homepage)
             Spacer()
-            Text("Made with too many extension cords.")
+            Text("插线板接得太多做出来的。中文版由 Muse 翻译。")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
                 .padding(.bottom, 16)
