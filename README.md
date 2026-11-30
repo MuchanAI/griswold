@@ -1,6 +1,6 @@
-# Griswold（中文版）
+# 🎄 一键让 Mac 下雪亮灯：圣诞桌面魔法 · Griswold 中文版
 
-> 中文版 fork：原作 [chriskearney/griswold](https://github.com/chriskearney/griswold)（MIT 协议），界面文案已全部译成简体中文，功能与原版一致。构建见 `.github/workflows/build-zh.yml`，推到 main 即在 GitHub Actions 上编译出中文版 DMG。
+> 免费开源的 Mac 圣诞氛围神器：窗边积雪、5 种灯泡 × 11 套配色 × 10 种闪烁，还有松鼠、圣诞老人、跨年烟花彩蛋。中文版 fork：原作 [chriskearney/griswold](https://github.com/chriskearney/griswold)（MIT 协议），界面文案已全部译成简体中文，功能与原版一致。构建见 `.github/workflows/build-zh.yml`，推到 main 即在 GitHub Actions 上编译出中文版 DMG。
 
 # Griswold
 
