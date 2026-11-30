@@ -298,11 +298,11 @@ final class AppLogicTests: XCTestCase {
         func day(_ month: Int, _ day: Int) -> Date {
             calendar.date(from: DateComponents(year: 2026, month: month, day: day, hour: 12))!
         }
-        XCTAssertEqual(AppModel.countdown(from: day(11, 26), calendar: calendar), "29 days until Christmas")
-        XCTAssertEqual(AppModel.countdown(from: day(12, 23), calendar: calendar), "2 days until Christmas")
-        XCTAssertEqual(AppModel.countdown(from: day(12, 24), calendar: calendar), "It's Christmas Eve")
-        XCTAssertEqual(AppModel.countdown(from: day(12, 25), calendar: calendar), "Merry Christmas!")
-        XCTAssertEqual(AppModel.countdown(from: day(12, 28), calendar: calendar), "Happy holidays")
+        XCTAssertEqual(AppModel.countdown(from: day(11, 26), calendar: calendar), "距圣诞节还有 29 天")
+        XCTAssertEqual(AppModel.countdown(from: day(12, 23), calendar: calendar), "距圣诞节还有 2 天")
+        XCTAssertEqual(AppModel.countdown(from: day(12, 24), calendar: calendar), "平安夜")
+        XCTAssertEqual(AppModel.countdown(from: day(12, 25), calendar: calendar), "圣诞快乐！")
+        XCTAssertEqual(AppModel.countdown(from: day(12, 28), calendar: calendar), "节日快乐")
     }
 
     func testSantaCrossesTheWholeDesktop() {
